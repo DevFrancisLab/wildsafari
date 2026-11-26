@@ -4,6 +4,15 @@ import { X, Eye, MapPin, DollarSign, Clock, Calendar, Users, Star, Wifi } from '
 const StreamModal = ({ stream, onClose }) => {
   const [showShare, setShowShare] = React.useState(false);
   const shareUrl = stream.youtubeUrl || window.location.href;
+  const playerUrl = stream.youtubeUrl
+    ? (() => {
+        const url = new URL(stream.youtubeUrl);
+        url.searchParams.set('autoplay', '1');
+        url.searchParams.set('controls', '0');
+        url.searchParams.set('playsinline', '1');
+        return url.toString();
+      })()
+    : null;
   const shareText = `Check out this livestream: ${stream.title}`;
   const handleCopy = () => {
     navigator.clipboard.writeText(shareUrl);
@@ -18,15 +27,15 @@ const StreamModal = ({ stream, onClose }) => {
       <div className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="relative">
-          {stream.youtubeUrl ? (
+          {playerUrl ? (
             <iframe
-              src={stream.youtubeUrl}
+              src={playerUrl}
               title={stream.title}
               width="100%"
               height="320"
               className="w-full h-80 object-cover rounded-t-2xl"
               frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
             ></iframe>
           ) : (

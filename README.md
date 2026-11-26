@@ -27,9 +27,7 @@ WildSafari is a modern React web app for streaming and booking live wildlife adv
 ```bash
 git clone https://github.com/DevFrancisLab/wildsafari.git
 cd wildsafari
-npm install
-# or
-yarn install
+npm install --prefix frontend
 ```
 
 ### Development

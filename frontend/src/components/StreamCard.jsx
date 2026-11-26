@@ -1,5 +1,5 @@
 import React from 'react';
-import { Eye, MapPin, DollarSign, Clock, Wifi } from 'lucide-react';
+import { Eye, MapPin, DollarSign, Clock, Wifi, Play, ExternalLink } from 'lucide-react';
 
 const StreamCard = ({ stream, onClick }) => {
   const [showShare, setShowShare] = React.useState(false);
@@ -14,25 +14,19 @@ const StreamCard = ({ stream, onClick }) => {
       onClick={onClick}
       className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer group"
     >
-      {/* Thumbnail or YouTube Embed */}
+      {/* Keep the card preview clean; open the stream modal to play the video. */}
       <div className="relative overflow-hidden">
-        {stream.youtubeUrl ? (
-          <iframe
-            width="100%"
-            height="220"
-            src={stream.youtubeUrl}
-            title={stream.title}
-            frameBorder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            className="w-full h-56 object-cover"
-          ></iframe>
-        ) : (
-          <img
-            src={stream.thumbnail}
-            alt={stream.title}
-            className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
-          />
+        <img
+          src={stream.thumbnail}
+          alt={stream.title}
+          className="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+        {stream.youtubeUrl && (
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/10 transition-colors group-hover:bg-black/25">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-emerald-700 shadow-xl backdrop-blur-sm transition-transform group-hover:scale-110">
+              <Play className="ml-1 h-6 w-6 fill-current" />
+            </span>
+          </div>
         )}
         {/* Live Badge */}
         {stream.isLive && (
@@ -115,27 +109,22 @@ const StreamCard = ({ stream, onClick }) => {
         <h3 className="text-xl font-bold text-slate-800 mb-2 line-clamp-2 group-hover:text-emerald-600 transition-colors">
           {stream.title}
         </h3>
-        <p className="text-slate-600 mb-3 flex items-center gap-2">
-          <MapPin className="h-4 w-4 text-emerald-600" />
-          {stream.location}
-        </p>
-        {stream.googleMapsUrl && (
-          <div className="mb-4 flex justify-center">
-            <div className="w-full max-w-md rounded-xl overflow-hidden shadow-md border border-slate-200">
-              <iframe
-                src={stream.googleMapsUrl}
-                width="100%"
-                height="180"
-                className="block w-full h-44 rounded-xl"
-                style={{ border: 0 }}
-                allowFullScreen=""
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title={`Map of ${stream.location}`}
-              ></iframe>
-            </div>
-          </div>
-        )}
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <p className="flex min-w-0 items-center gap-2 text-sm text-slate-600">
+            <MapPin className="h-4 w-4 shrink-0 text-emerald-600" />
+            <span className="truncate">{stream.location}</span>
+          </p>
+          <a
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stream.location)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(event) => event.stopPropagation()}
+            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-200 px-3 py-1.5 text-xs font-semibold text-emerald-700 transition-colors hover:border-emerald-600 hover:bg-emerald-50"
+          >
+            View map
+            <ExternalLink className="h-3 w-3" />
+          </a>
+        </div>
         <p className="text-slate-500 text-sm mb-4 line-clamp-2">
           {stream.description}
         </p>
